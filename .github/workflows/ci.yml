@@ -1,0 +1,31 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: ${{ matrix.bits }} bits
+    runs-on: windows-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - bits: 32
+            architecture: x86
+          - bits: 64
+            architecture: x64
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          architecture: ${{ matrix.architecture }}
+      # Coma decimal, como un Windows de Argentina
+      - run: Set-Culture es-AR
+      - run: python test/run.py
+        env:
+          FACTUREAR_TEST_COMMA: '1'

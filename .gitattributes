@@ -1,0 +1,4 @@
+# Los fuentes van con CRLF, como los espera VB6: git no los toca
+*.bas -text
+*.cls -text
+*.vbp -text
